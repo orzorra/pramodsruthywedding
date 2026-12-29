@@ -36,10 +36,29 @@ const greatVibes = Great_Vibes({
   display: "swap",
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Pramod & Sruthy — Luxury Wedding Stationery",
+  metadataBase: new URL(siteUrl),
+  title: "Pramod & Sruthy — Wedding Invitation",
   description:
-    "Together with their families, Pramod and Sruthy invite you to celebrate their Kal Hai Shaadi and Wedding Reception.",
+    "We invite you to our ceremony — Kal Hai Shaadi (27 Jan 2027) & Wedding Reception (30 Jan 2027).",
+  openGraph: {
+    title: "Pramod & Sruthy — Wedding Invitation",
+    description:
+      "We invite you to our ceremony — Kal Hai Shaadi (27 Jan 2027) & Wedding Reception (30 Jan 2027).",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pramod & Sruthy — Wedding Invitation",
+    description:
+      "We invite you to our ceremony — Kal Hai Shaadi (27 Jan 2027) & Wedding Reception (30 Jan 2027).",
+  },
 };
 
 export default function RootLayout({
