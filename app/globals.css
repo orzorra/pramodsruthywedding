@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: #F4EEE4;
+  --color-champagne: #E9DFCF;
+  --color-text-brown: #4A3A2C;
+  --color-gold: #A9895B;
+  --color-deep-mocha: #3A2C22;
+  --color-surface: #F4EEE4;
+  --color-on-surface: #4A3A2C;
+  --color-surface-container: #E9DFCF;
+  --color-on-surface-container: #4A3A2C;
+  --color-surface-mocha: #3A2C22;
+  --color-on-mocha: #F4EEE4;
+  --color-primary: #A9895B;
+  --color-on-primary: #292826;
+  --color-secondary: #4A3A2C;
+  --color-on-secondary: #F4EEE4;
+  --color-outline: #A9895B;
+  --color-outline-variant: #D4C5B0;
+  --color-error: #93000A;
+  --color-on-error: #FFFFFF;
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 56px;
+  --spacing-page-margin: 24px;
+
+  --font-script: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-headline: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-body: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-detail: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --text-script-hero: 60px;
+  --text-script-hero--line-height: 64px;
+  --text-script-hero--letter-spacing: 0px;
+  --text-script-hero--font-weight: 400;
+
+  --text-script-section: 48px;
+  --text-script-section--line-height: 54px;
+  --text-script-section--letter-spacing: 0px;
+  --text-script-section--font-weight: 400;
+
+  --text-headline-md: 26px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 500;
+
+  --text-body-lg: 19px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0.2px;
+  --text-body-lg--font-weight: 500;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0.2px;
+  --text-body-md--font-weight: 400;
+
+  --text-detail-caps: 13px;
+  --text-detail-caps--line-height: 20px;
+  --text-detail-caps--letter-spacing: 2.4px;
+  --text-detail-caps--font-weight: 600;
+
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 1.5px;
+  --text-label-lg--font-weight: 600;
+
+  --transition-duration-state-change: 180ms;
+  --transition-duration-surface-enter: 280ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+dialog::backdrop {
+  background-color: rgba(58, 44, 34, 0.65);
+}
+
+.font-script,
+.font-headline {
+  font-family: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+}
+
+.font-body,
+.font-detail,
+.font-label {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.font-handwriting {
+  font-family: var(--font-caveat), cursive;
+}
+
+.font-party-script {
+  font-family: var(--font-great-vibes), cursive;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: perspective(500px) translate3d(0, -10vh, 0) rotateX(0deg) rotateY(0deg) rotateZ(var(--petal-rot, 0deg));
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--petal-opacity, 0.85);
+  }
+  25% {
+    transform: perspective(500px) translate3d(var(--petal-sway, 36px), 24vh, 0) rotateX(28deg) rotateY(32deg) rotateZ(calc(var(--petal-rot, 0deg) + 45deg));
+  }
+  50% {
+    transform: perspective(500px) translate3d(calc(var(--petal-sway, 36px) * -0.45), 52vh, 0) rotateX(-22deg) rotateY(-28deg) rotateZ(calc(var(--petal-rot, 0deg) + 115deg));
+  }
+  75% {
+    transform: perspective(500px) translate3d(calc(var(--petal-sway, 36px) * 0.75), 80vh, 0) rotateX(24deg) rotateY(35deg) rotateZ(calc(var(--petal-rot, 0deg) + 175deg));
+  }
+  90% {
+    opacity: var(--petal-opacity, 0.85);
+  }
+  100% {
+    transform: perspective(500px) translate3d(calc(var(--petal-sway, 36px) * -0.35), 112vh, 0) rotateX(-18deg) rotateY(-24deg) rotateZ(calc(var(--petal-rot, 0deg) + 235deg));
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-petal-fall {
+  animation: petal-fall var(--petal-duration, 12s) linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal-fall {
+    animation: none;
+    display: none;
+  }
 }
