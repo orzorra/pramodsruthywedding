@@ -9,14 +9,26 @@ export interface RsvpPayload {
 }
 
 const STORAGE_KEY = "pramod_sruthy_rsvps";
+const WEBHOOK_URL = process.env.NEXT_PUBLIC_RSVP_WEBHOOK_URL;
 
 /**
  * Persist an RSVP response through a single entry point.
- * Replace the localStorage fallback below with a Supabase insert when ready:
- *   const { error } = await supabase.from("rsvps").insert(payload);
- *   if (error) throw error;
+ * Sends to Google Apps Script when NEXT_PUBLIC_RSVP_WEBHOOK_URL is set,
+ * and also stores locally in localStorage as a fallback.
  */
 export async function saveRsvp(payload: RsvpPayload): Promise<void> {
+  if (WEBHOOK_URL) {
+    // Use text/plain to avoid CORS preflight failures on Google Apps Script web apps.
+    const res = await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      throw new Error(`RSVP request failed (${res.status})`);
+    }
+  }
+
   if (typeof window !== "undefined") {
     try {
       const existing = window.localStorage.getItem(STORAGE_KEY);
