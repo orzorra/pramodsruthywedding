@@ -237,7 +237,7 @@ export function WeddingInvitation() {
                 </span>
               </div>
               <p className="font-detail text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-primary">
-                Saturday · Kerala
+                Saturday · 5:30 PM – 9:00 PM · Kerala
               </p>
             </div>
 
@@ -354,6 +354,9 @@ export function WeddingInvitation() {
                 </svg>
                 <p className="font-headline italic text-[25px] leading-[32px] md:text-[30px] md:leading-[36px] text-on-surface">
                   Saturday, 30 January 2027
+                </p>
+                <p className="font-detail text-[13px] md:text-[15px] tracking-[0.18em] uppercase text-primary">
+                  5:30 PM – 9:00 PM
                 </p>
               </div>
 
