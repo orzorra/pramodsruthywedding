@@ -822,6 +822,20 @@ export function WeddingInvitation() {
               </p>
             </div>
           </div>
+
+          <div className="relative z-10 max-w-5xl mx-auto mt-8 pt-4 border-t border-outline-variant/35 text-center">
+            <p className="font-detail text-[9px] tracking-[0.16em] uppercase text-on-surface/45">
+              Crafted with love by{" "}
+              <a
+                href="https://www.instagram.com/ajin___nandhu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-on-surface/65 underline decoration-outline-variant/70 underline-offset-3 hover:text-on-surface transition-colors"
+              >
+                Ajin Nandhu
+              </a>
+            </p>
+          </div>
         </footer>
       </main>
     </div>
