@@ -9,7 +9,14 @@ import { TopNav, type SectionId } from "@/components/TopNav";
 import { WelcomeScreen } from "@/components/WelcomeScreen";
 
 const RECEPTION_AUDIO = "/audio/reception.mp3";
+const THALIKETTU_AUDIO = "/audio/thalikettu.mp3";
 const SHAADI_AUDIO = "/audio/kal-hai-shaadi.mp3";
+
+function getTrackSrc(track: SectionId): string {
+  if (track === "kal-hai-shaadi") return SHAADI_AUDIO;
+  if (track === "thalikettu") return THALIKETTU_AUDIO;
+  return RECEPTION_AUDIO;
+}
 
 /** Responsive luxury wedding website: unified scroll on desktop, 2-page switcher + shared RSVP on mobile. */
 export function WeddingInvitation() {
@@ -27,8 +34,7 @@ export function WeddingInvitation() {
     if (forcePlay) userPausedRef.current = false;
     if (userPausedRef.current && !forcePlay) return;
 
-    const targetSrc =
-      track === "kal-hai-shaadi" ? SHAADI_AUDIO : RECEPTION_AUDIO;
+    const targetSrc = getTrackSrc(track);
     if (!audio.src.endsWith(targetSrc)) {
       audio.src = targetSrc;
       audio.load();
@@ -80,6 +86,7 @@ export function WeddingInvitation() {
   useEffect(() => {
     if (!entered || typeof IntersectionObserver === "undefined") return;
     const shaadiEl = document.getElementById("kal-hai-shaadi");
+    const thaliEl = document.getElementById("thalikettu");
     const receptionEl = document.getElementById("reception");
     if (!shaadiEl || !receptionEl) return;
 
@@ -91,10 +98,11 @@ export function WeddingInvitation() {
           const nextTrack: SectionId =
             entry.target.id === "kal-hai-shaadi"
               ? "kal-hai-shaadi"
+              : entry.target.id === "thalikettu"
+              ? "thalikettu"
               : "reception";
           const audio = audioRef.current;
-          const targetSrc =
-            nextTrack === "kal-hai-shaadi" ? SHAADI_AUDIO : RECEPTION_AUDIO;
+          const targetSrc = getTrackSrc(nextTrack);
 
           setActiveTrack(nextTrack);
           if (audio && !audio.src.endsWith(targetSrc)) {
@@ -115,11 +123,13 @@ export function WeddingInvitation() {
     );
 
     observer.observe(shaadiEl);
+    if (thaliEl) observer.observe(thaliEl);
     observer.observe(receptionEl);
     return () => observer.disconnect();
   }, [entered]);
 
   const showReception = mobileTab === "reception";
+  const showThalikettu = mobileTab === "thalikettu";
   const showKalHaiShaadi = mobileTab === "kal-hai-shaadi";
 
   return (
@@ -134,7 +144,7 @@ export function WeddingInvitation() {
       />
       <WelcomeScreen visible={!entered} onEnter={handleOpenInvitation} />
       <PetalFall
-        active={entered && showReception}
+        active={entered && (showReception || showThalikettu)}
         petalSrcs={["/images/petal-ivory.webp", "/images/petal-blush.webp"]}
       />
       <TopNav
@@ -213,9 +223,23 @@ export function WeddingInvitation() {
               family and friends.
             </p>
 
-            <p className="mt-5 font-detail text-[11px] tracking-[0.28em] uppercase text-on-surface/90 tabular-nums">
-              30 . 01 . 27 · Kerala
-            </p>
+            {/* Editorial stationery date lockup */}
+            <div className="mt-6 flex flex-col items-center gap-2">
+              <div className="flex items-center justify-center gap-4 sm:gap-5">
+                <span className="border-y border-primary/50 py-1 px-2.5 font-detail text-[11px] md:text-[12px] tracking-[0.24em] uppercase text-on-surface/85">
+                  Jan
+                </span>
+                <span className="font-script italic font-normal text-[46px] leading-none md:text-[58px] text-on-surface tabular-nums">
+                  30
+                </span>
+                <span className="border-y border-primary/50 py-1 px-2.5 font-detail text-[11px] md:text-[12px] tracking-[0.24em] uppercase text-on-surface/85 tabular-nums">
+                  2027
+                </span>
+              </div>
+              <p className="font-detail text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-primary">
+                Saturday · Kerala
+              </p>
+            </div>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <a
@@ -286,7 +310,34 @@ export function WeddingInvitation() {
 
             <LeafHeartDivider className="mt-4 w-24 h-5 text-primary" />
 
-            <div className="mt-8 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 items-center gap-6 sm:gap-0">
+            {/* Groom & Bride with Parents' Names in matching stationery cards */}
+            <div className="mt-7 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 items-stretch gap-4 md:gap-6">
+              <div className="bg-champagne/30 backdrop-blur-sm border border-outline-variant/80 rounded-2xl px-6 py-6 flex flex-col items-center justify-center text-center">
+                <p className="font-script italic text-[30px] leading-[34px] text-on-surface">
+                  Pramod
+                </p>
+                <p className="mt-1.5 font-detail text-[10px] tracking-[0.22em] uppercase text-primary">
+                  Son of
+                </p>
+                <p className="mt-2 font-body text-[13px] md:text-[14px] leading-[21px] text-on-surface/85 max-w-[260px]">
+                  Mr Govindan Karumathil and Mrs Eshwari Pandarathil
+                </p>
+              </div>
+
+              <div className="bg-champagne/30 backdrop-blur-sm border border-outline-variant/80 rounded-2xl px-6 py-6 flex flex-col items-center justify-center text-center">
+                <p className="font-script italic text-[30px] leading-[34px] text-on-surface">
+                  Sruthy
+                </p>
+                <p className="mt-1.5 font-detail text-[10px] tracking-[0.22em] uppercase text-primary">
+                  Daughter of
+                </p>
+                <p className="mt-2 font-body text-[13px] md:text-[14px] leading-[21px] text-on-surface/85 max-w-[260px]">
+                  Mr Gopalakrishnan and Mrs Sarala
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-7 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 items-center gap-6 sm:gap-0">
               <div className="flex flex-col items-center text-center gap-2 sm:px-6 sm:border-r sm:border-outline-variant">
                 <svg
                   className="w-5 h-5 text-primary"
@@ -301,7 +352,7 @@ export function WeddingInvitation() {
                   <rect x="3" y="4" width="18" height="18" rx="2" />
                   <path d="M16 2v4M8 2v4M3 10h18" />
                 </svg>
-                <p className="font-headline italic text-[22px] leading-[28px] text-on-surface">
+                <p className="font-headline italic text-[25px] leading-[32px] md:text-[30px] md:leading-[36px] text-on-surface">
                   Saturday, 30 January 2027
                 </p>
               </div>
@@ -339,8 +390,180 @@ export function WeddingInvitation() {
 
               <button
                 type="button"
-                onClick={() => switchMobileTab("kal-hai-shaadi")}
+                onClick={() => switchMobileTab("thalikettu")}
                 className="md:hidden inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 bg-transparent text-on-surface font-label text-[12px] tracking-[0.1em] uppercase rounded-full border border-outline-variant transition-colors hover:bg-champagne"
+              >
+                <span>Thalikettu</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* 2B. THALIKETTU (Page 2 on mobile, sacred Muhurtham & Sadhya section on desktop) */}
+        <section
+          id="thalikettu"
+          className={`${
+            showThalikettu ? "block pt-24 pb-28" : "hidden md:block"
+          } scroll-mt-24 relative w-full bg-surface md:py-28 px-page-margin md:px-10 overflow-hidden`}
+        >
+          {/* Bottom-right watercolor floral corner accent */}
+          <div
+            className="pointer-events-none select-none absolute bottom-0 right-0 w-36 sm:w-52 md:w-72 aspect-[616/500] translate-x-6 translate-y-2 opacity-55 sm:opacity-70 md:opacity-85"
+            aria-hidden="true"
+          >
+            <Image
+              src="/images/thalikettu/thali-corner-br.webp"
+              alt=""
+              fill
+              sizes="(max-width: 768px) 160px, 288px"
+              className="object-contain object-right-bottom"
+            />
+          </div>
+
+          <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center text-center">
+            <div className="flex items-center justify-center gap-4 w-full max-w-xs mb-3">
+              <span className="flex-1 h-px bg-outline-variant" aria-hidden="true" />
+              <p className="font-detail text-[10px] md:text-[11px] tracking-[0.24em] uppercase text-primary whitespace-nowrap">
+                Sacred Muhurtham
+              </p>
+              <span className="flex-1 h-px bg-outline-variant" aria-hidden="true" />
+            </div>
+
+            <h2 className="font-script italic font-normal text-[52px] leading-[56px] md:text-[74px] md:leading-[78px] text-on-surface text-balance">
+              Thalikettu
+            </h2>
+
+            {/* Brass oil lamp (Nilavilakku) divider */}
+            <div className="mt-4 flex items-center justify-center gap-3 w-52">
+              <span className="flex-1 h-px bg-primary/45" aria-hidden="true" />
+              <div className="relative w-10 h-11 shrink-0">
+                <Image
+                  src="/images/thalikettu/thali-lamp.webp"
+                  alt=""
+                  fill
+                  sizes="40px"
+                  className="object-contain"
+                  aria-hidden="true"
+                />
+              </div>
+              <span className="flex-1 h-px bg-primary/45" aria-hidden="true" />
+            </div>
+
+            {/* Open, unboxed Groom & Bride with Parents' Names */}
+            <div className="mt-7 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 items-center gap-4 sm:gap-0">
+              <div className="flex flex-col items-center text-center sm:px-6 sm:border-r sm:border-outline-variant/60">
+                <p className="font-script italic text-[30px] leading-[34px] text-on-surface">
+                  Pramod
+                </p>
+                <p className="mt-1 font-detail text-[10px] tracking-[0.22em] uppercase text-primary">
+                  Son of
+                </p>
+                <p className="mt-1.5 font-body text-[13px] md:text-[14px] leading-[21px] text-on-surface/85 max-w-[260px]">
+                  Mr Govindan Karumathil and Mrs Eshwari Pandarathil
+                </p>
+              </div>
+
+              <span
+                className="sm:hidden font-headline italic text-[20px] text-primary"
+                aria-hidden="true"
+              >
+                &amp;
+              </span>
+
+              <div className="flex flex-col items-center text-center sm:px-6">
+                <p className="font-script italic text-[30px] leading-[34px] text-on-surface">
+                  Sruthy
+                </p>
+                <p className="mt-1 font-detail text-[10px] tracking-[0.22em] uppercase text-primary">
+                  Daughter of
+                </p>
+                <p className="mt-1.5 font-body text-[13px] md:text-[14px] leading-[21px] text-on-surface/85 max-w-[260px]">
+                  Mr Gopalakrishnan and Mrs Sarala
+                </p>
+              </div>
+            </div>
+
+            <span className="mt-7 w-16 h-px bg-outline-variant/75" aria-hidden="true" />
+
+            <p className="mt-6 font-headline italic text-[24px] leading-[32px] md:text-[30px] md:leading-[38px] text-on-surface">
+              Friday, 29 January 2027
+            </p>
+            <p className="mt-1 font-detail text-[11px] md:text-[12px] tracking-[0.2em] uppercase text-primary">
+              Muhurtham between 9:30 am and 10:00 am
+            </p>
+
+            <p className="mt-5 font-handwriting text-[23px] leading-[29px] md:text-[26px] md:leading-[32px] text-on-surface">
+              Two souls, one sacred thread, and a lifetime of grace.
+            </p>
+            <p className="mt-2.5 max-w-md font-body text-[14px] leading-[24px] text-on-surface/85 text-pretty">
+              With the blessings of our elders and loved ones, join us for the
+              auspicious Thalikettu ceremony at the temple, followed by
+              traditional wedding rituals and a joyful Sadhya.
+            </p>
+
+            {/* Watercolor floral garland divider */}
+            <div
+              className="mt-7 mb-2 relative w-64 sm:w-80 md:w-96 aspect-[720/229] select-none pointer-events-none"
+              aria-hidden="true"
+            >
+              <Image
+                src="/images/thalikettu/thali-garland.webp"
+                alt=""
+                fill
+                sizes="(max-width: 640px) 256px, 384px"
+                className="object-contain"
+              />
+            </div>
+
+            {/* Two clean elevated venue cards */}
+            <div className="mt-4 w-full grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-7">
+              {/* Thalikettu Temple Card */}
+              <div className="bg-champagne/35 backdrop-blur-sm border border-outline-variant rounded-2xl px-6 py-8 flex flex-col items-center justify-center text-center gap-2.5">
+                <span className="font-detail text-[10px] tracking-[0.22em] uppercase text-primary">
+                  Thalikettu
+                </span>
+                <h3 className="font-headline italic text-[24px] leading-[30px] text-on-surface">
+                  Thathakulangara Temple
+                </h3>
+                <p className="font-body text-[14px] text-on-surface/80">
+                  Pavaratty
+                </p>
+                <p className="font-body text-[13px] text-on-surface/65">
+                  Auspicious tying of the sacred thali
+                </p>
+              </div>
+
+              {/* Wedding Rituals & Sadhya Card */}
+              <div className="bg-champagne/35 backdrop-blur-sm border border-outline-variant rounded-2xl px-6 py-8 flex flex-col items-center justify-center text-center gap-2.5">
+                <span className="font-detail text-[10px] tracking-[0.22em] uppercase text-primary">
+                  Wedding Rituals &amp; Sadhya
+                </span>
+                <h3 className="font-headline italic text-[24px] leading-[30px] text-on-surface">
+                  VBS Hall
+                </h3>
+                <p className="font-body text-[14px] text-on-surface/80">
+                  Pavaratty
+                </p>
+                <p className="font-body text-[13px] text-on-surface/65">
+                  Traditional celebrations &amp; wedding feast
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 flex md:hidden items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => switchMobileTab("reception")}
+                className="inline-flex items-center justify-center gap-2 min-h-[40px] px-5 py-2 bg-transparent text-on-surface font-label text-[11px] tracking-[0.12em] uppercase rounded-full border border-outline-variant transition-colors hover:bg-champagne"
+              >
+                <span aria-hidden="true">←</span>
+                <span>Reception</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => switchMobileTab("kal-hai-shaadi")}
+                className="inline-flex items-center justify-center gap-2 min-h-[40px] px-5 py-2 bg-transparent text-on-surface font-label text-[11px] tracking-[0.12em] uppercase rounded-full border border-outline-variant transition-colors hover:bg-champagne"
               >
                 <span>Kal Hai Shaadi</span>
                 <span aria-hidden="true">→</span>
@@ -370,10 +593,32 @@ export function WeddingInvitation() {
               Kal Hai Shaadi
             </h2>
 
-            <p className="mt-4 font-detail text-[12px] tracking-[0.18em] uppercase text-on-surface/90 leading-relaxed max-w-lg">
-              Let&apos;s dance, celebrate and make memories
-              <span className="block">before the big day!</span>
+            <p className="mt-4 font-handwriting text-[23px] leading-[29px] md:text-[26px] md:leading-[32px] text-on-surface">
+              Let the music play, let hearts dance, and let the memories begin.
             </p>
+            <p className="mt-2.5 max-w-md font-body text-[14px] leading-[24px] text-on-surface/85 text-pretty">
+              Before the vows, an evening of music, laughter and dance. Come
+              celebrate the beginning of Pramod &amp; Sruthy&apos;s wedding week
+              with the people they love most.
+            </p>
+
+            {/* Highlighted Kal Hai Shaadi date lockup */}
+            <div className="mt-6 flex flex-col items-center gap-1.5">
+              <div className="flex items-center justify-center gap-4">
+                <span className="border-y border-primary/50 py-1 px-2.5 font-detail text-[11px] tracking-[0.24em] uppercase text-on-surface/85">
+                  Jan
+                </span>
+                <span className="font-script italic font-normal text-[44px] leading-none md:text-[52px] text-on-surface tabular-nums">
+                  27
+                </span>
+                <span className="border-y border-primary/50 py-1 px-2.5 font-detail text-[11px] tracking-[0.24em] uppercase text-on-surface/85 tabular-nums">
+                  2027
+                </span>
+              </div>
+              <p className="font-detail text-[10px] md:text-[11px] tracking-[0.24em] uppercase text-primary">
+                Wednesday · From 6 pm
+              </p>
+            </div>
           </div>
 
           {/* Rounded night-party visual card with event details */}
@@ -511,8 +756,12 @@ export function WeddingInvitation() {
           </div>
 
           <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 items-center gap-10">
-            {/* Left side: Common RSVP intro + closing signature */}
-            <div className="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left">
+            {/* Left side: Common RSVP intro (hidden on mobile Thalikettu tab) + desktop closing signature */}
+            <div
+              className={`${
+                showThalikettu ? "hidden md:flex" : "flex"
+              } md:col-span-5 flex-col items-center md:items-start text-center md:text-left`}
+            >
               <div className="flex items-center justify-center md:justify-start gap-3 w-full max-w-xs mb-3">
                 <span className="md:hidden flex-1 h-px bg-outline-variant" aria-hidden="true" />
                 <p className="font-detail text-[10px] md:text-[11px] tracking-[0.24em] uppercase text-primary whitespace-nowrap">
@@ -541,8 +790,12 @@ export function WeddingInvitation() {
               </div>
             </div>
 
-            {/* Right side: Common RSVP form */}
-            <div className="md:col-span-7 flex justify-center md:justify-end">
+            {/* Right side: Common RSVP form (hidden on mobile Thalikettu tab) */}
+            <div
+              className={`${
+                showThalikettu ? "hidden md:flex" : "flex"
+              } md:col-span-7 justify-center md:justify-end`}
+            >
               <RsvpForm
                 key={mobileTab}
                 defaultEvent={showKalHaiShaadi ? "Kal Hai Shaadi" : "Reception"}
@@ -550,14 +803,22 @@ export function WeddingInvitation() {
               />
             </div>
 
-            {/* Mobile closing signature below the RSVP form */}
-            <div className="flex md:hidden pt-6 border-t border-outline-variant/70 w-full flex-col items-center text-center gap-2.5">
+            {/* Mobile closing signature */}
+            <div
+              className={`flex md:hidden ${
+                showThalikettu ? "" : "pt-6 border-t border-outline-variant/70"
+              } w-full flex-col items-center text-center gap-2.5`}
+            >
               <LeafHeartDivider className="w-20 h-4 text-primary" />
               <p className="font-script italic font-normal text-[34px] leading-[40px] text-on-surface">
                 With love, Pramod &amp; Sruthy
               </p>
               <p className="font-detail text-[11px] tracking-[0.26em] uppercase text-on-surface/75 tabular-nums">
-                {showKalHaiShaadi ? "P & S · 27 . 01 . 27" : "P & S · 30 . 01 . 27"}
+                {showKalHaiShaadi
+                  ? "P & S · 27 . 01 . 27"
+                  : showThalikettu
+                  ? "P & S · 29 . 01 . 27"
+                  : "P & S · 30 . 01 . 27"}
               </p>
             </div>
           </div>
