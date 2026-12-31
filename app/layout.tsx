@@ -44,18 +44,18 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Pramod & Sruthy — Wedding Invitation",
+  title: "Pramod & Sruthirmye — Wedding Invitation",
   description:
     "We invite you to our ceremony — Kal Hai Shaadi (27 Jan 2027) & Wedding Reception (30 Jan 2027).",
   openGraph: {
-    title: "Pramod & Sruthy — Wedding Invitation",
+    title: "Pramod & Sruthirmye — Wedding Invitation",
     description:
       "We invite you to our ceremony — Kal Hai Shaadi (27 Jan 2027) & Wedding Reception (30 Jan 2027).",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pramod & Sruthy — Wedding Invitation",
+    title: "Pramod & Sruthirmye — Wedding Invitation",
     description:
       "We invite you to our ceremony — Kal Hai Shaadi (27 Jan 2027) & Wedding Reception (30 Jan 2027).",
   },

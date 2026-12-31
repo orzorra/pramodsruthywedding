@@ -83,10 +83,10 @@ export function WelcomeScreen({ visible, onEnter }: WelcomeScreenProps) {
         {/* Flanking-line couple names */}
         <div className="mt-2 sm:mt-3 flex items-center justify-center gap-4 sm:gap-6 w-full max-w-lg">
           <span className="flex-1 h-px bg-[#A9895B]/55" aria-hidden="true" />
-          <h1 className="font-headline font-normal text-[30px] sm:text-[38px] md:text-[46px] leading-tight text-[#2E332B] whitespace-nowrap">
+          <h1 className="font-headline font-normal text-[26px] sm:text-[38px] md:text-[46px] leading-tight text-[#2E332B] whitespace-nowrap">
             Pramod{" "}
             <span className="italic text-[#A9895B] font-normal">&amp;</span>{" "}
-            Sruthy
+            Sruthirmye
           </h1>
           <span className="flex-1 h-px bg-[#A9895B]/55" aria-hidden="true" />
         </div>

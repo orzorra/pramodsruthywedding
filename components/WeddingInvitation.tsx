@@ -209,7 +209,7 @@ export function WeddingInvitation() {
                 <span className="w-10 md:w-14 h-px bg-primary/60" aria-hidden="true" />
               </span>
               <span className="block text-[54px] leading-[56px] md:text-[82px] md:leading-[84px]">
-                Sruthy
+                Sruthirmye
               </span>
             </h1>
 
@@ -326,7 +326,7 @@ export function WeddingInvitation() {
 
               <div className="bg-champagne/30 backdrop-blur-sm border border-outline-variant/80 rounded-2xl px-6 py-6 flex flex-col items-center justify-center text-center">
                 <p className="font-script italic text-[30px] leading-[34px] text-on-surface">
-                  Sruthy
+                  Sruthirmye
                 </p>
                 <p className="mt-1.5 font-detail text-[10px] tracking-[0.22em] uppercase text-primary">
                   Daughter of
@@ -476,7 +476,7 @@ export function WeddingInvitation() {
 
               <div className="flex flex-col items-center text-center sm:px-6">
                 <p className="font-script italic text-[30px] leading-[34px] text-on-surface">
-                  Sruthy
+                  Sruthirmye
                 </p>
                 <p className="mt-1 font-detail text-[10px] tracking-[0.22em] uppercase text-primary">
                   Daughter of
@@ -601,7 +601,7 @@ export function WeddingInvitation() {
             </p>
             <p className="mt-2.5 max-w-md font-body text-[14px] leading-[24px] text-on-surface/85 text-pretty">
               Before the vows, an evening of music, laughter and dance. Come
-              celebrate the beginning of Pramod &amp; Sruthy&apos;s wedding week
+              celebrate the beginning of Pramod &amp; Sruthirmye&apos;s wedding week
               with the people they love most.
             </p>
 
