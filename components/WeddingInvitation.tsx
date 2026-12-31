@@ -785,7 +785,7 @@ export function WeddingInvitation() {
               <div className="hidden md:flex mt-10 pt-8 border-t border-outline-variant/70 w-full max-w-sm flex-col items-start gap-3">
                 <LeafHeartDivider className="w-20 h-4 text-primary" />
                 <p className="font-script italic font-normal text-[42px] leading-[48px] text-on-surface">
-                  With love, Pramod &amp; Sruthy
+                  With love, Friends &amp; Family
                 </p>
                 <p className="font-detail text-[11px] tracking-[0.26em] uppercase text-on-surface/75 tabular-nums">
                   P &amp; S · 30 . 01 . 27
@@ -814,7 +814,7 @@ export function WeddingInvitation() {
             >
               <LeafHeartDivider className="w-20 h-4 text-primary" />
               <p className="font-script italic font-normal text-[34px] leading-[40px] text-on-surface">
-                With love, Pramod &amp; Sruthy
+                With love, Friends &amp; Family
               </p>
               <p className="font-detail text-[11px] tracking-[0.26em] uppercase text-on-surface/75 tabular-nums">
                 {showKalHaiShaadi
